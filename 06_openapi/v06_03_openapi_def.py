@@ -33,9 +33,10 @@ def its_cctv(cctv_index: int = 1) -> str:
     cctv_play = pd.json_normalize(
         json_dict["response"]["data"]
     )
-    cctv_url = cctv_play["cctvurl"][77]
+    cctv_url = cctv_play["cctvurl"][cctv_index]
     print(f"선택된 CCTV URL: {cctv_url}")
     
     return cctv_url
 
-its_cctv(3)
+if __name__ == "__main__":
+    its_cctv(3)

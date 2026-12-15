@@ -5,4 +5,4 @@
 #     f"&minX={minX}&maxX={maxX}"
 #     f"&minY={minY}&maxY={maxY}"
 #     f"&getType={getType}"
-# )
+# ) 
