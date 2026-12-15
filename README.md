@@ -11,11 +11,41 @@ Python 기초, 데이터 수집, YOLO(ultralytics)를 배우며 만든 실습 �
 | `05_yolo/02_advance/` | 객체 추적, 히트맵, 알람, 블러, 거리 계산 |
 | `cls_submit/woori/` | 분류 모델 제출물 (A: 커스텀 모델, B: 표정 분류) |
 
-## 실행 준비
+## 가상환경 (conda)
+용도에 따라 환경을 나눠서 씁니다. 작업 전에 어떤 환경을 쓰는지 확인하세요.
+
+| 환경 | Python | 용도 | 주요 패키지 |
+|---|---|---|---|
+| `py311` | 3.11 | **VS Code 기본 환경**. 일반 실습과 YOLO 예제를 CPU로 실행 | ultralytics, torch(CPU), opencv-python, python-dotenv, pyfiglet, termcolor, schedule |
+| `yolo-cls` | 3.11 | **GPU 학습용**. 표정 분류 모델 학습 등 오래 걸리는 작업 (CUDA 12.6) | ultralytics, torch(+cu126), opencv-python, python-dotenv |
+| `sahi` | 3.11 | SAHI 슬라이싱 추론 예제 (`05_yolo/02_advance/v05a_10~12`). 큰 이미지의 작은 객체 검출. torch는 CPU 버전 | sahi, ultralytics, torch(CPU), opencv-python, shapely |
+| `label` | 3.9 | 이미지 라벨링 전용 (YOLO 학습 데이터 만들 때) | labelImg, label-studio |
+| `base` | 3.14 | 기본 환경. 실습에는 쓰지 않음 | jupyter, pandas |
+
+- 환경 전환: `conda activate py311` (또는 `yolo-cls`, `sahi`, `label`)
+- VS Code: `Ctrl+Shift+P` → `Python: Select Interpreter` 에서 같은 환경을 고르면 import 경고가 사라집니다.
+- GPU가 필요한 학습은 `yolo-cls`에서 실행하세요. `py311`의 torch는 CPU 버전이라 GPU를 쓰지 못합니다.
+
+### 새 PC에서 환경 만들기
 ```
-conda create -n woori python=3.11 -y
-conda activate woori
+conda create -n py311 python=3.11 -y
+conda activate py311
 pip install -r requirements.txt
+```
+GPU 학습 환경(`yolo-cls`)은 CUDA 버전에 맞는 torch를 설치합니다.
+```
+conda create -n yolo-cls python=3.11 -y
+conda activate yolo-cls
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+pip install ultralytics opencv-python python-dotenv
+```
+(GPU용 torch를 먼저 설치해야 ultralytics가 CPU용 torch로 덮어쓰지 않습니다.)
+
+SAHI 예제용 환경(`sahi`)은 다음과 같습니다.
+```
+conda create -n sahi python=3.11 -y
+conda activate sahi
+pip install ultralytics sahi opencv-python
 ```
 
 ### 환경변수(`.env`)
