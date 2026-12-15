@@ -49,3 +49,7 @@ result_image*.jpg
 /05_yolo/01_basic/det_inputjpg.jpg
 /05_yolo/01_basic/yolo_09_input.jpg
 /05_yolo/01_basic/make_cls_yolo_model/dataset_study/
+
+# SAHI 예제: 실행 시 내려받는 이미지와 결과물
+/demo_data/
+/sahi/
