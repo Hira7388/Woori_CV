@@ -1,0 +1,51 @@
+__pycache__/
+*.pyc
+.cache
+*.cache
+.ipynb_checkpoints/
+.claude/
+
+# 비밀 값 (절대 올리지 않기)
+.env
+
+# 사전학습/학습 결과 가중치와 실행 결과
+yolo11*.pt
+yolov11n-face.pt
+runs/
+result_image*.jpg
+
+# 영상
+*.mp4
+*.avi
+
+# 외부 공개 데이터셋과 가공본 (README 의 출처에서 직접 내려받기)
+05_yolo/01_basic/make_cls_yolo_model/Facial Emotion Recognition.v2i.folder/
+05_yolo/01_basic/make_cls_yolo_model/FANE Facial Expressions & Emotion Dataset/
+05_yolo/01_basic/make_cls_yolo_model/raw/
+05_yolo/01_basic/make_cls_yolo_model/dataset*/
+05_yolo/01_basic/make_cls_yolo_model/backup_expr_v1/
+
+# 개인 학습 기록
+00_Today_I_Learned/
+
+# 강사 제공 자료 (로컬에만 보관)
+/01_vscode/
+/02_anaconda/
+/04_data/README.md
+/05_yolo/01_basic/README.md
+/cls_submit_template.zip
+/cls_submit/woori/README.md
+/05_yolo/01_basic/make_cls_yolo_model.zip
+/05_yolo/01_basic/make_cls_yolo_model/README.md
+/05_yolo/01_basic/make_cls_yolo_model/CLAUDE.md
+/05_yolo/01_basic/make_cls_yolo_model/AGENT_PROMPT.md
+/05_yolo/01_basic/make_cls_yolo_model/WELCOME.txt
+/05_yolo/01_basic/make_cls_yolo_model/guide/
+/05_yolo/01_basic/make_cls_yolo_model/setup_gpu.py
+/05_yolo/01_basic/make_cls_yolo_model/check_gpu.py
+
+# 사람이 찍힌 사진 / 얼굴 사진
+/05_yolo/01_basic/pose_input.jpg
+/05_yolo/01_basic/det_inputjpg.jpg
+/05_yolo/01_basic/yolo_09_input.jpg
+/05_yolo/01_basic/make_cls_yolo_model/dataset_study/
