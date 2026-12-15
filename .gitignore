@@ -58,6 +58,11 @@ result_image*.jpg
 /*.pt
 /*.ts
 
+# 외부 데이터셋 이미지와 다운로드 가중치 (용량, 라이선스)
+/images/
+/images.zip
+/weights/
+
 # SAM/FastSAM 예제 결과 이미지
 /fastsam_result.jpg
 /05_yolo/02_advance/fastsam.jpg

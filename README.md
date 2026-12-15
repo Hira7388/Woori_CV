@@ -63,6 +63,7 @@ pip install ultralytics sahi opencv-python
 - `yolo11*.pt`: 사전학습 가중치. ultralytics가 처음 실행할 때 자동으로 내려받습니다.
 - `yolov11n-face.pt`: 얼굴 검출 모델. 직접 구해서 최상위 폴더에 두세요.
 - 영상(`*.mp4`, `*.avi`)과 `runs/`(학습·추론 결과): 예제의 영상 경로는 본인 영상으로 바꿔 쓰세요.
+- `images/`, `images.zip`, `weights/`: `05_yolo/02_advance/v05a_16_search.py`를 처음 실행하면 자동으로 받아지는 샘플 이미지와 CLIP 가중치입니다.
 - 표정 분류 데이터셋: 얼굴 사진이 들어 있어 올리지 않았습니다. 아래 출처에서 내려받아 사용하세요.
 
 ## 데이터 출처와 라이선스
