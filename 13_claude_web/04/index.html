@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>월급 실수령액 계산기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="layout">
+    <form class="sheet" id="form" autocomplete="off" novalidate>
+      <h1>월급 실수령액 계산기</h1>
+      <p class="lead">세전 급여를 넣으면 4대보험과 세금을 뺀 월 실수령액을 바로 보여줍니다.</p>
+
+      <fieldset class="mode">
+        <legend>입력 기준</legend>
+        <label><input type="radio" name="mode" value="monthly" checked><span>월급</span></label>
+        <label><input type="radio" name="mode" value="yearly"><span>연봉</span></label>
+      </fieldset>
+
+      <div class="field">
+        <label for="salary" id="salaryLabel">세전 월급</label>
+        <div class="money">
+          <input id="salary" inputmode="numeric" value="3,000,000" aria-describedby="salaryHint">
+          <span>원</span>
+        </div>
+        <p class="hint" id="salaryHint"></p>
+      </div>
+
+      <div class="field">
+        <label for="nontax">비과세액 (월)</label>
+        <div class="money">
+          <input id="nontax" inputmode="numeric" value="200,000" aria-describedby="nontaxHint">
+          <span>원</span>
+        </div>
+        <p class="hint" id="nontaxHint">식대 등 세금과 보험료가 붙지 않는 금액입니다.</p>
+      </div>
+
+      <div class="field">
+        <label for="family">부양가족 수 (본인 포함)</label>
+        <div class="stepper" data-for="family">
+          <button type="button" data-step="-1" aria-label="부양가족 줄이기">−</button>
+          <input id="family" inputmode="numeric" value="1">
+          <button type="button" data-step="1" aria-label="부양가족 늘리기">+</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="kids">20세 이하 자녀 수</label>
+        <div class="stepper" data-for="kids">
+          <button type="button" data-step="-1" aria-label="자녀 수 줄이기">−</button>
+          <input id="kids" inputmode="numeric" value="0">
+          <button type="button" data-step="1" aria-label="자녀 수 늘리기">+</button>
+        </div>
+        <p class="hint">자녀는 부양가족 수에 포함해서 세어 주세요.</p>
+      </div>
+    </form>
+
+    <section class="receipt" aria-live="polite" aria-label="계산 결과">
+      <div class="paper">
+        <p class="stamp-label">월 실수령액</p>
+        <p class="net" id="net">0원</p>
+        <p class="net-sub" id="netSub"></p>
+
+        <ul class="lines" id="lines"></ul>
+
+        <dl class="totals">
+          <div><dt>세전 월급</dt><dd id="gross">0원</dd></div>
+          <div><dt>공제 합계</dt><dd id="deduct" class="minus">0원</dd></div>
+          <div class="final"><dt>실수령액</dt><dd id="net2">0원</dd></div>
+          <div class="yearly"><dt>연 환산 실수령액</dt><dd id="netYear">0원</dd></div>
+        </dl>
+
+        <p class="note">간이세액표 기준 근사 계산이라 예상액입니다. 실제 급여와 다를 수 있습니다. 2026년 요율 기준이며 일부 값은 공식 고시를 확인하지 못했습니다.</p>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

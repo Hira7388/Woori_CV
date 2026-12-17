@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>계산기</title>
+  <script>
+    /* 저장된 테마를 첫 화면 그리기 전에 적용해 깜빡임을 막는다 */
+    try { var t = localStorage.getItem('calc-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <h1>계산기</h1>
+    <button type="button" id="themeToggle" class="pill pill-quiet" aria-label="라이트 테마로 전환">라이트로 보기</button>
+  </header>
+
+  <main class="layout">
+    <section class="card" aria-label="계산기">
+      <div class="tabs" role="tablist" aria-label="계산기 종류">
+        <button type="button" role="tab" id="tab-basic" aria-controls="panel-basic" aria-selected="true">기본</button>
+        <button type="button" role="tab" id="tab-deal" aria-controls="panel-deal" aria-selected="false" tabindex="-1">할인·부가세</button>
+      </div>
+
+      <!-- 기본 계산기 -->
+      <div id="panel-basic" role="tabpanel" aria-labelledby="tab-basic">
+        <div class="display">
+          <div id="expr" class="expr" aria-hidden="true">&nbsp;</div>
+          <output id="entry" class="entry" aria-live="polite" aria-label="현재 값">0</output>
+        </div>
+        <div class="keys">
+          <button type="button" class="key key-clear" data-k="clear" aria-label="모두 지우기">C</button>
+          <button type="button" class="key key-op" data-k="back" aria-label="한 글자 지우기">⌫</button>
+          <button type="button" class="key key-op" data-k="pct" aria-label="백분율">%</button>
+          <button type="button" class="key key-op" data-k="div" aria-label="나누기">÷</button>
+
+          <button type="button" class="key" data-k="7">7</button>
+          <button type="button" class="key" data-k="8">8</button>
+          <button type="button" class="key" data-k="9">9</button>
+          <button type="button" class="key key-op" data-k="mul" aria-label="곱하기">×</button>
+
+          <button type="button" class="key" data-k="4">4</button>
+          <button type="button" class="key" data-k="5">5</button>
+          <button type="button" class="key" data-k="6">6</button>
+          <button type="button" class="key key-op" data-k="sub" aria-label="빼기">−</button>
+
+          <button type="button" class="key" data-k="1">1</button>
+          <button type="button" class="key" data-k="2">2</button>
+          <button type="button" class="key" data-k="3">3</button>
+          <button type="button" class="key key-op" data-k="add" aria-label="더하기">+</button>
+
+          <button type="button" class="key" data-k="neg" aria-label="부호 바꾸기">±</button>
+          <button type="button" class="key" data-k="0">0</button>
+          <button type="button" class="key" data-k="dot" aria-label="소수점">.</button>
+          <button type="button" class="key key-eq" data-k="eq" aria-label="계산">=</button>
+        </div>
+      </div>
+
+      <!-- 할인·부가세 -->
+      <div id="panel-deal" role="tabpanel" aria-labelledby="tab-deal" hidden>
+        <form id="dealForm" class="deal" novalidate>
+          <fieldset class="chips">
+            <legend class="sr-only">계산 종류</legend>
+            <label class="chip"><input type="radio" name="mode" value="price" checked><span>할인가</span></label>
+            <label class="chip"><input type="radio" name="mode" value="rate"><span>할인율 구하기</span></label>
+            <label class="chip"><input type="radio" name="mode" value="split"><span>부가세 분리</span></label>
+            <label class="chip"><input type="radio" name="mode" value="add"><span>부가세 더하기</span></label>
+          </fieldset>
+
+          <p id="modeHint" class="hint"></p>
+          <div id="fields" class="fields"></div>
+
+          <button type="submit" class="pill pill-primary cta">계산하기</button>
+          <p id="dealError" class="error" role="alert"></p>
+          <div id="dealResult" class="result" hidden></div>
+        </form>
+      </div>
+    </section>
+
+    <details class="log" id="log" open>
+      <summary>기록</summary>
+      <div class="log-body">
+        <ul id="logList" class="log-list" aria-live="polite"></ul>
+        <p id="logEmpty" class="log-empty">계산하면 여기에 한 줄씩 쌓여요.</p>
+        <button type="button" id="logClear" class="pill pill-quiet" hidden>기록 지우기</button>
+      </div>
+    </details>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>금융 계산기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">₩</span>
+        <div>
+          <h1>금융 계산기</h1>
+          <p>대출, 예적금, 투자, 세금을 한 곳에서 계산해 보세요</p>
+        </div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="계산 종류">
+        <button class="tab is-active" role="tab" id="tab-loan" aria-controls="panel-loan" aria-selected="true">대출 상환</button>
+        <button class="tab" role="tab" id="tab-deposit" aria-controls="panel-deposit" aria-selected="false" tabindex="-1">예금·적금</button>
+        <button class="tab" role="tab" id="tab-compound" aria-controls="panel-compound" aria-selected="false" tabindex="-1">복리 투자</button>
+        <button class="tab" role="tab" id="tab-tax" aria-controls="panel-tax" aria-selected="false" tabindex="-1">부가세·할인</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 대출 상환 -->
+    <section class="panel" id="panel-loan" role="tabpanel" aria-labelledby="tab-loan">
+      <form class="calc" data-calc="loan" novalidate>
+        <div class="card inputs">
+          <h2>대출 상환 계산</h2>
+
+          <div class="field">
+            <label for="loan-principal">대출 금액</label>
+            <div class="input-wrap">
+              <input id="loan-principal" name="principal" data-money inputmode="numeric" autocomplete="off" value="100,000,000">
+              <span class="unit">원</span>
+            </div>
+            <p class="hint" data-hint="principal"></p>
+            <p class="field-error" data-error="principal" role="alert"></p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="loan-rate">연 이자율</label>
+              <div class="input-wrap">
+                <input id="loan-rate" name="rate" type="number" step="0.01" min="0" inputmode="decimal" value="4.5">
+                <span class="unit">%</span>
+              </div>
+              <p class="field-error" data-error="rate" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="loan-months">대출 기간</label>
+              <div class="input-wrap">
+                <input id="loan-months" name="months" type="number" step="1" min="1" inputmode="numeric" value="36">
+                <span class="unit">개월</span>
+              </div>
+              <p class="field-error" data-error="months" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" id="loan-method-label">상환 방식</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="loan-method-label">
+              <label><input type="radio" name="method" value="equalPayment" checked><span>원리금균등</span></label>
+              <label><input type="radio" name="method" value="equalPrincipal"><span>원금균등</span></label>
+              <label><input type="radio" name="method" value="bullet"><span>만기일시</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="card results" data-results></div>
+      </form>
+    </section>
+
+    <!-- 예금·적금 -->
+    <section class="panel" id="panel-deposit" role="tabpanel" aria-labelledby="tab-deposit" hidden>
+      <form class="calc" data-calc="deposit" novalidate>
+        <div class="card inputs">
+          <h2>예금·적금 이자 계산</h2>
+
+          <div class="field">
+            <span class="label" id="deposit-kind-label">상품 종류</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="deposit-kind-label">
+              <label><input type="radio" name="kind" value="monthly" checked><span>적금 (매월 납입)</span></label>
+              <label><input type="radio" name="kind" value="lump"><span>예금 (목돈 예치)</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="deposit-amount" id="deposit-amount-label">월 납입액</label>
+            <div class="input-wrap">
+              <input id="deposit-amount" name="amount" data-money inputmode="numeric" autocomplete="off" value="500,000">
+              <span class="unit">원</span>
+            </div>
+            <p class="hint" data-hint="amount"></p>
+            <p class="field-error" data-error="amount" role="alert"></p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="deposit-rate">연 이자율</label>
+              <div class="input-wrap">
+                <input id="deposit-rate" name="rate" type="number" step="0.01" min="0" inputmode="decimal" value="3.5">
+                <span class="unit">%</span>
+              </div>
+              <p class="field-error" data-error="rate" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="deposit-months">가입 기간</label>
+              <div class="input-wrap">
+                <input id="deposit-months" name="months" type="number" step="1" min="1" inputmode="numeric" value="12">
+                <span class="unit">개월</span>
+              </div>
+              <p class="field-error" data-error="months" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" id="deposit-type-label">이자 방식</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="deposit-type-label">
+              <label><input type="radio" name="interestType" value="simple" checked><span>단리</span></label>
+              <label><input type="radio" name="interestType" value="compound"><span>월복리</span></label>
+            </div>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" name="taxed" checked>
+            <span>이자소득세 15.4% 적용</span>
+          </label>
+        </div>
+        <div class="card results" data-results></div>
+      </form>
+    </section>
+
+    <!-- 복리 투자 -->
+    <section class="panel" id="panel-compound" role="tabpanel" aria-labelledby="tab-compound" hidden>
+      <form class="calc" data-calc="compound" novalidate>
+        <div class="card inputs">
+          <h2>복리 투자 계산</h2>
+
+          <div class="field">
+            <label for="compound-initial">초기 투자 금액</label>
+            <div class="input-wrap">
+              <input id="compound-initial" name="initial" data-money inputmode="numeric" autocomplete="off" value="10,000,000">
+              <span class="unit">원</span>
+            </div>
+            <p class="hint" data-hint="initial"></p>
+            <p class="field-error" data-error="initial" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="compound-monthly">월 적립금</label>
+            <div class="input-wrap">
+              <input id="compound-monthly" name="monthly" data-money inputmode="numeric" autocomplete="off" value="500,000">
+              <span class="unit">원</span>
+            </div>
+            <p class="hint" data-hint="monthly"></p>
+            <p class="field-error" data-error="monthly" role="alert"></p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="compound-rate">연 수익률</label>
+              <div class="input-wrap">
+                <input id="compound-rate" name="rate" type="number" step="0.01" min="0" inputmode="decimal" value="7">
+                <span class="unit">%</span>
+              </div>
+              <p class="field-error" data-error="rate" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="compound-years">투자 기간</label>
+              <div class="input-wrap">
+                <input id="compound-years" name="years" type="number" step="1" min="1" inputmode="numeric" value="10">
+                <span class="unit">년</span>
+              </div>
+              <p class="field-error" data-error="years" role="alert"></p>
+            </div>
+          </div>
+          <p class="note">월복리로 계산하며, 월 적립금은 매월 말에 넣는다고 가정합니다.</p>
+        </div>
+        <div class="card results" data-results></div>
+      </form>
+    </section>
+
+    <!-- 부가세·할인 -->
+    <section class="panel" id="panel-tax" role="tabpanel" aria-labelledby="tab-tax" hidden>
+      <form class="calc" data-calc="vat" novalidate>
+        <div class="card inputs">
+          <h2>부가세 계산</h2>
+
+          <div class="field">
+            <span class="label" id="vat-mode-label">입력 기준</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="vat-mode-label">
+              <label><input type="radio" name="mode" value="supply" checked><span>공급가액 기준</span></label>
+              <label><input type="radio" name="mode" value="total"><span>합계금액 기준</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="vat-amount" id="vat-amount-label">공급가액</label>
+            <div class="input-wrap">
+              <input id="vat-amount" name="amount" data-money inputmode="numeric" autocomplete="off" value="1,000,000">
+              <span class="unit">원</span>
+            </div>
+            <p class="hint" data-hint="amount"></p>
+            <p class="field-error" data-error="amount" role="alert"></p>
+          </div>
+          <p class="note">부가가치세율 10%를 적용합니다.</p>
+        </div>
+        <div class="card results" data-results></div>
+      </form>
+
+      <form class="calc" data-calc="discount" novalidate>
+        <div class="card inputs">
+          <h2>할인율 계산</h2>
+
+          <div class="field">
+            <label for="discount-price">정가</label>
+            <div class="input-wrap">
+              <input id="discount-price" name="price" data-money inputmode="numeric" autocomplete="off" value="50,000">
+              <span class="unit">원</span>
+            </div>
+            <p class="hint" data-hint="price"></p>
+            <p class="field-error" data-error="price" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="discount-rate">할인율</label>
+            <div class="input-wrap">
+              <input id="discount-rate" name="rate" type="number" step="0.1" min="0" inputmode="decimal" value="20">
+              <span class="unit">%</span>
+            </div>
+            <p class="field-error" data-error="rate" role="alert"></p>
+          </div>
+        </div>
+        <div class="card results" data-results></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <p>참고용 계산이며 실제 금융상품의 조건과 세금과는 다를 수 있습니다.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
