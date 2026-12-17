@@ -11,6 +11,12 @@ Python 기초, 데이터 수집, YOLO(ultralytics)를 배우며 만든 실습 �
 | `05_yolo/02_advance/` | 객체 추적, 히트맵, 알람, 블러, 거리 계산 |
 | `06_openapi/` | 공공 OpenAPI(ITS 국가교통정보센터)로 CCTV 주소를 조회하고 YOLO에 연결 |
 | `07_groq/` | Groq API 기본 호출과 챗봇 실습 (진행 중) |
+| `08_huggingface/` | HuggingFace Inference로 LLM 채팅, 텍스트-이미지 생성 |
+| `09_transformers/` | 문장 유사도, 감정 분석, 텍스트 생성, 요약·번역 (`eng/`, `kor/`) |
+| `10_ocr/` | pytesseract로 이미지 속 글자 추출, 언어 옵션 |
+| `11_streamlit/` | Streamlit으로 CCTV YOLO 탐지 화면과 실시간 개수 그래프 |
+| `12_gradio/` | Gradio Interface(인사, 번역, YOLO 탐지)와 Blocks 탭 구성 |
+| `13_claude_web/` | Claude로 CCTV 분석 웹 사이트 만들기 (01~05, 스킬과 design.md 적용 단계별) |
 | `cls_submit/woori/` | 분류 모델 제출물 (A: 커스텀 모델, B: 표정 분류) |
 
 ## 가상환경 (conda)
@@ -70,6 +76,7 @@ pip install groq python-dotenv termcolor
 | `ALARM_TO_EMAIL` | 알람 메일 수신 주소 |
 | `ITS_KEY` | ITS 국가교통정보센터 OpenAPI 인증키 (`06_openapi/`) |
 | `GROQ_API_KEY` | Groq API 키 (`07_groq/`) |
+| `HF_TOKEN` | HuggingFace 액세스 토큰, Read 권한 (`08_huggingface/`) |
 
 ## 저장소에 포함되지 않은 파일
 - `yolo11*.pt`: 사전학습 가중치. ultralytics가 처음 실행할 때 자동으로 내려받습니다.
