@@ -1,0 +1,6 @@
+{
+  "name": "stock-plugin",
+  "version": "0.1.0",
+  "description": "「오늘 증시 요약」: 한국거래소 KOSPI·KOSDAQ 지수를 Claude in Chrome으로 읽어 터미널과 카카오톡 나와의 채팅으로 보낸다. 투자 추천은 하지 않는다.",
+  "author": { "name": "Hira7388" }
+}

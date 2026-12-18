@@ -1,0 +1,12 @@
+{
+  "name": "stock-plugin",
+  "owner": { "name": "Hira7388" },
+  "metadata": { "description": "오늘 증시 요약 플러그인 장터" },
+  "plugins": [
+    {
+      "name": "stock-plugin",
+      "source": "./plugins/stock-plugin",
+      "description": "오늘 증시 요약을 한국거래소에서 읽어 터미널과 카카오톡 나와의 채팅으로 보낸다."
+    }
+  ]
+}
